@@ -30,6 +30,18 @@
 
             <h2>Used For</h2>
             <p>{{ plant.used_for }}</p>
+            <h2>Native Countries</h2>
+
+<div class="native-countries">
+    {% for country in plant.countries.all %}
+        <a href="{% url 'country_detail' country.id %}" class="country-link">
+            <img src="{{ country.flag.url }}" alt="{{ country.name }}">
+            <span>{{ country.name }}</span>
+        </a>
+    {% empty %}
+        <p>No countries added yet.</p>
+    {% endfor %}
+</div>
         </div>
     </div>
 </section>
@@ -69,16 +81,7 @@
 
     <div class="plant-grid">
         {% for related in related_plants %}
-            <article class="plant-card">
-                <a href="{% url 'plant_detail' related.id %}">
-                    <img src="{{ related.image.url }}" alt="{{ related.name }}">
-
-                    <div class="plant-card-body">
-                        <h3>{{ related.name }}</h3>
-                        <p>{{ related.get_category_display }}</p>
-                    </div>
-                </a>
-            </article>
+            {% include "plants/partials/_plant_card.html" with plant=related %}
         {% empty %}
             <p>No related plants found.</p>
         {% endfor %}

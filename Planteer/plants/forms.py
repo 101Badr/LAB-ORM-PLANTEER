@@ -10,11 +10,13 @@ class PlantForm(forms.ModelForm):
             "about",
             "used_for",
             "image",
+            "countries",
             "category",
             "is_edible",
         ]
 
         widgets = {
+            
             "name": forms.TextInput(attrs={
                 "placeholder": "Enter plant name"
             }),
@@ -26,4 +28,5 @@ class PlantForm(forms.ModelForm):
                 "rows": 4,
                 "placeholder": "What is this plant used for?"
             }),
+            "countries": forms.CheckboxSelectMultiple(),
         }

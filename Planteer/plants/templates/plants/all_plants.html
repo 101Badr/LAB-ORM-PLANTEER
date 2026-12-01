@@ -22,32 +22,30 @@
             <option value="true" {% if selected_edible == "true" %}selected{% endif %}>Edible</option>
             <option value="false" {% if selected_edible == "false" %}selected{% endif %}>Not Edible</option>
         </select>
+        <select name="country">
+    <option value="">All Countries</option>
+    {% for country in countries %}
+        <option value="{{ country.id }}" {% if selected_country == country.id|stringformat:"s" %}selected{% endif %}>
+            {{ country.name }}
+        </option>
+    {% endfor %}
+</select>
         <select name="sort">
     <option value="newest" {% if selected_sort == "newest" %}selected{% endif %}>Newest First</option>
     <option value="oldest" {% if selected_sort == "oldest" %}selected{% endif %}>Oldest First</option>
     <option value="name" {% if selected_sort == "name" %}selected{% endif %}>Name A-Z</option>
+
     </select>
         <button type="submit" class="btn">Filter</button>
         <a href="{% url 'all_plants' %}" class="btn btn-secondary">Reset</a>
     </form>
 
     <div class="plant-grid">
-        {% for plant in plants %}
-<article class="plant-card">
-    <a href="{% url 'plant_detail' plant.id %}">
-        <img src="{{ plant.image.url }}" alt="{{ plant.name }}">
-
-        <div class="plant-card-body">
-            <h3>{{ plant.name }}</h3>
-            <p>{{ plant.get_category_display }}</p>
-            <p>{% if plant.is_edible %}Edible{% else %}Not Edible{% endif %}</p>
-            <span class="plant-link">View Details →</span>
-        </div>
-    </a>
-</article>
-        {% empty %}
-            <p>No plants found.</p>
-        {% endfor %}
-    </div>
+    {% for plant in plants %}
+        {% include "plants/partials/_plant_card.html" with plant=plant %}
+    {% empty %}
+        <p>No plants found.</p>
+    {% endfor %}
+</div>
 </section>
 {% endblock %}

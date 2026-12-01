@@ -1,5 +1,5 @@
 from django.shortcuts import render, get_object_or_404, redirect
-from .models import Plant, Comment
+from .models import Plant, Comment, Country
 from django.db.models import Q
 from .forms import PlantForm
 
@@ -10,9 +10,13 @@ def all_plants(request):
     category = request.GET.get("category", "")
     is_edible = request.GET.get("is_edible", "")
     sort = request.GET.get("sort", "newest")
+    country = request.GET.get("country", "")
 
     if category:
         plants = plants.filter(category=category)
+
+    if country:
+        plants = plants.filter(countries__id=country)
 
     if is_edible == "true":
         plants = plants.filter(is_edible=True)
@@ -32,6 +36,8 @@ def all_plants(request):
         "selected_category": category,
         "selected_edible": is_edible,
         "selected_sort": sort,
+        "countries": Country.objects.all(),
+        "selected_country": country,
     })
 
 def plant_detail(request, plant_id):
@@ -107,6 +113,16 @@ def delete_plant(request, plant_id):
 
     return render(request, "plants/delete_plant.html", {
         "plant": plant,
+    })
+
+def country_detail(request, country_id):
+    country = get_object_or_404(Country, id=country_id)
+
+    plants = country.plants.all()
+
+    return render(request, "plants/country_detail.html", {
+        "country": country,
+        "plants": plants,
     })
 
 

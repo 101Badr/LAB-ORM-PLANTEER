@@ -1,7 +1,20 @@
 from django.db import models
 
 
+class Country(models.Model):
+    name = models.CharField(max_length=100)
+    flag = models.ImageField(upload_to="flags/")
+
+    def __str__(self):
+        return self.name
+
+
 class Plant(models.Model):
+    countries = models.ManyToManyField(
+    Country,
+    related_name="plants",
+    blank=True
+)
 
     class Category(models.TextChoices):
         HERB = "herb", "Herb"
@@ -36,4 +49,4 @@ class Comment(models.Model):
     created_at = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return self.full_name
+        return self.name
